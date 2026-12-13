@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="/#tools">← Back to All Tools</a></nav>
+<main id="tool-container">
+    <img id="tool-banner" class="banner" src="" alt="Banner">
+    <div class="tool-header">
+        <img id="tool-icon" class="icon" src="" alt="Icon">
+        <div>
+            <h1 id="tool-name">Loading...</h1>
+            <span id="tool-badge" class="badge" hidden></span>
+            <p id="tool-desc"></p>
+        </div>
+    </div>
+    <form id="tool-form"></form>
+    <div id="tool-result-section" class="result-section" hidden>
+        <div id="tool-result" class="result-box"></div>
+        <div id="tool-file-output" class="file-output" hidden></div>
+    </div>
+    <section id="dev-console" class="dev-console" hidden>
+        <div class="dev-console-header">
+            <strong>Dev Console</strong>
+            <button type="button" id="clear-console-btn">Clear</button>
+        </div>
+        <pre id="dev-console-logs"></pre>
+    </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

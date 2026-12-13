@@ -1,0 +1,3 @@
+﻿# Only repo owners/admins can approve changes to FeaturedTools.json
+/Tools/FeaturedTools.json @Rabbdude1 @rabbdude1
+/.github/CODEOWNERS @Rabbdude1 @rabbdude1

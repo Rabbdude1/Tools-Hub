@@ -10,4 +10,9 @@
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.12.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include=".github\CODEOWNERS" />
+    <Content Include=".github\PULL_REQUEST_TEMPLATE.md" />
+  </ItemGroup>
+
 </Project>
