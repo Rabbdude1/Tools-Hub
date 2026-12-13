@@ -76,6 +76,17 @@ function renderToolPage(tool) {
 
     document.title = tool.name;
     document.getElementById('tool-name').textContent = tool.name;
+
+    const authorEl = document.getElementById('tool-author');
+    if (authorEl) {
+        if (tool.author) {
+            authorEl.textContent = `By ${tool.author}`;
+            authorEl.hidden = false;
+        } else {
+            authorEl.hidden = true;
+        }
+    }
+
     document.getElementById('tool-desc').textContent = tool.description;
     document.getElementById('tool-icon').src = tool.icon;
 

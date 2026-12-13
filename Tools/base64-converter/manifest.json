@@ -1,6 +1,7 @@
 ﻿{
   "id": "base64-converter",
   "name": "Base64 Encoder & Decoder",
+  "author": "Rabbdude1",
   "category": "Converters",
   "description": "Encode text or files into Base64, or decode Base64 strings back into text or downloadable files.",
   "icon": "/tools-assets/base64-converter/icon.svg",

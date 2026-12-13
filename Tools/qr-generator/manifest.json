@@ -1,6 +1,7 @@
 ﻿{
   "id": "qr-generator",
   "name": "QR Code Generator",
+  "author": "Rabbdude1",
   "category": "Generators",
   "description": "Generates a downloadable QR code image with live preview from any URL or text.",
   "icon": "/tools-assets/qr-generator/icon.svg",

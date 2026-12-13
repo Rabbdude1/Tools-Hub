@@ -1,6 +1,7 @@
 ﻿{
   "id": "password-generator",
   "name": "Password Generator",
+  "author": "Rabbdude1",
   "category": "Generators",
   "description": "Generates a set of random passwords of varying length.",
   "icon": "/tools-assets/password-generator/icon.svg",

@@ -1,28 +1,22 @@
-﻿## Tool Summary
+﻿## Tool Details
 * **Tool ID (`Tools/<id>/`):**
 * **Tool Name:**
-* **Runtime:** `[ ] C# (csharp)` / `[ ] JavaScript (js)`
-* **Brief Description:**
+* **Author:**
+* **Runtime (`csharp` or `js`):**
+* **What does this tool do?**
 
 ---
 
-## Sandbox & External Permissions
-* [ ] This tool runs **strictly inside its own sandbox folder** (`Tools/<id>/`) with no external file, folder, or network access.
-* [ ] This tool requires external permissions *(specify exact paths, APIs, or permissions needed and why below)*:
-
-> **Requested Permissions:** None
+## Permissions & Dependencies
+* **External permissions needed (files, folders, or APIs — write "None" if self-contained):**
+* **NuGet packages or external dependencies added (write "None" if none):**
 
 ---
 
-## Custom Input & Output Types
-* [ ] This tool uses only existing built-in input and output types.
-* [ ] This PR adds new input or output/preview types *(specify the new type names, manifest schema properties, and modified files below)*:
-
-> **New Input/Output Types Added:** None
+## Custom Input or Output Types
+* **New input or output/preview types added to the platform (write "None" if using built-in types):**
 
 ---
 
-## Contributor Checklist
-* [ ] `manifest.json` includes `id`, `name`, `description`, `icon`, and `inputs`.
-* [ ] C# code uses `using ToolsHub.API;`, defines `public class Processor`, has **no `namespace` block**, and uses explicit types instead of `var`.
-* [ ] Tested locally with `dotnet run` and verified in **Dev Mode** (`devMode()` in browser console) with zero console errors.
+## Notes for Reviewer
+* **Anything else we should know (or how you tested it):** 
