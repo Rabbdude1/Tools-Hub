@@ -1,1 +1,4 @@
-﻿wwwroot/** linguist-vendored=false
+﻿wwwroot/*.html linguist-vendored=false linguist-detectable=true
+wwwroot/*.css linguist-vendored=false linguist-detectable=true
+wwwroot/**/*.js linguist-vendored=false linguist-detectable=true
+wwwroot/* linguist-vendored=false linguist-detectable=true
