@@ -1,0 +1,42 @@
+﻿{
+  "id": "base64-converter",
+  "name": "Base64 Encoder & Decoder",
+  "category": "Converters",
+  "description": "Encode text or files into Base64, or decode Base64 strings back into text or downloadable files.",
+  "icon": "/tools-assets/base64-converter/icon.svg",
+  "banner": "/tools-assets/base64-converter/banner.svg",
+  "runtime": "csharp",
+  "entrypoint": "Processor.cs",
+  "inputs": [
+    {
+      "name": "mode",
+      "label": "Mode",
+      "type": "select",
+      "options": [
+        "Encode Text to Base64",
+        "Decode Base64 to Text",
+        "Encode File to Base64",
+        "Decode Base64 to File"
+      ],
+      "default": "Encode Text to Base64"
+    },
+    {
+      "name": "text",
+      "label": "Text or Base64 Input",
+      "type": "textarea",
+      "placeholder": "Paste text or a Base64 string here..."
+    },
+    {
+      "name": "file",
+      "label": "File Input (for Encode File mode)",
+      "type": "file"
+    },
+    {
+      "name": "outputFileName",
+      "label": "Download File Name (for Decode to File mode)",
+      "type": "text",
+      "placeholder": "decoded.bin",
+      "default": "decoded.bin"
+    }
+  ]
+}
