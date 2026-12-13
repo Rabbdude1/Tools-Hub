@@ -17,6 +17,8 @@
 
   <ItemGroup>
     <_ContentIncludedByDefault Remove="Tools\char-counter\manifest.json" />
+    <Compile Remove="Tools\**\*.cs" />
+    <None Include="Tools\**\*.cs" />
   </ItemGroup>
 
 </Project>
