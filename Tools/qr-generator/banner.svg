@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+    <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0066cc"/>
+            <stop offset="100%" stop-color="#004080"/>
+        </linearGradient>
+    </defs>
+    <rect width="800" height="200" fill="url(#bg)"/>
+    <g transform="translate(60, 52)" opacity="0.95">
+        <rect x="0" y="0" width="36" height="36" rx="4" fill="none" stroke="#ffffff" stroke-width="6"/>
+        <rect x="11" y="11" width="14" height="14" fill="#ffffff"/>
+        <rect x="54" y="0" width="36" height="36" rx="4" fill="none" stroke="#ffffff" stroke-width="6"/>
+        <rect x="65" y="11" width="14" height="14" fill="#ffffff"/>
+        <rect x="0" y="54" width="36" height="36" rx="4" fill="none" stroke="#ffffff" stroke-width="6"/>
+        <rect x="11" y="65" width="14" height="14" fill="#ffffff"/>
+        <rect x="54" y="54" width="14" height="14" fill="#ffffff"/>
+        <rect x="76" y="54" width="14" height="14" fill="#ffffff"/>
+        <rect x="65" y="68" width="14" height="14" fill="#ffffff"/>
+        <rect x="54" y="78" width="14" height="14" fill="#ffffff"/>
+    </g>
+    <text x="190" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" fill="#ffffff">QR Code Generator</text>
+    <text x="190" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#dbeafe">Instant SVG &amp; PNG QR codes with live preview</text>
+</svg>

@@ -3,8 +3,8 @@
   "name": "QR Code Generator",
   "category": "Generators",
   "description": "Generates a downloadable QR code image with live preview from any URL or text.",
-  "icon": "https://placehold.co",
-  "banner": "https://placehold.co",
+  "icon": "/tools-assets/qr-generator/icon.svg",
+  "banner": "/tools-assets/qr-generator/banner.svg",
   "runtime": "csharp",
   "entrypoint": "Processor.cs",
   "inputs": [
