@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+    <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0066cc"/>
+            <stop offset="100%" stop-color="#004080"/>
+        </linearGradient>
+    </defs>
+    <rect width="800" height="200" fill="url(#bg)"/>
+    <!-- ID Badge Emblem -->
+    <g transform="translate(60, 52)">
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="3"/>
+        <rect x="16" y="24" width="26" height="10" rx="5" fill="#ffffff"/>
+        <rect x="48" y="24" width="32" height="10" rx="5" fill="#93c5fd"/>
+        <rect x="16" y="43" width="38" height="10" rx="5" fill="#93c5fd"/>
+        <rect x="60" y="43" width="20" height="10" rx="5" fill="#ffffff"/>
+        <rect x="16" y="62" width="20" height="10" rx="5" fill="#ffffff"/>
+        <rect x="42" y="62" width="38" height="10" rx="5" fill="#ffffff"/>
+    </g>
+    <!-- Title & Subtitle -->
+    <text x="190" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" fill="#ffffff">UUID Generator</text>
+    <text x="190" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#dbeafe">Generate unique v4 identifiers with custom formatting</text>
+</svg>

@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+    <rect width="64" height="64" rx="12" fill="#0066cc"/>
+    <!-- Top ID Bars -->
+    <rect x="12" y="18" width="16" height="6" rx="3" fill="#ffffff"/>
+    <rect x="32" y="18" width="20" height="6" rx="3" fill="#93c5fd"/>
+    <!-- Middle ID Bars -->
+    <rect x="12" y="29" width="24" height="6" rx="3" fill="#93c5fd"/>
+    <rect x="40" y="29" width="12" height="6" rx="3" fill="#ffffff"/>
+    <!-- Bottom ID Bars -->
+    <rect x="12" y="40" width="12" height="6" rx="3" fill="#ffffff"/>
+    <rect x="28" y="40" width="24" height="6" rx="3" fill="#ffffff"/>
+</svg>
