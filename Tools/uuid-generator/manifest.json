@@ -1,7 +1,7 @@
 ﻿{
   "id": "uuid-generator",
   "name": "UUID Generator",
-  "author": "Your Name",
+  "author": "Rabbdude1",
   "category": "Generators",
   "description": "Generates random v4 UUIDs with customizable formatting options.",
   "icon": "/tools-assets/uuid-generator/icon.svg",
