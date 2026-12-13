@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+    <rect width="64" height="64" rx="12" fill="#0066cc"/>
+    <!-- Shackle -->
+    <path d="M22 28 V21 A10 10 0 0 1 42 21 V28" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Lock Body -->
+    <rect x="16" y="28" width="32" height="24" rx="5" fill="#ffffff"/>
+    <!-- Keyhole -->
+    <circle cx="32" cy="38" r="3" fill="#0066cc"/>
+    <path d="M32 39 L32 45" stroke="#0066cc" stroke-width="3" stroke-linecap="round"/>
+</svg>
