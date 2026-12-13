@@ -1,0 +1,16 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+    <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0066cc"/>
+            <stop offset="100%" stop-color="#004080"/>
+        </linearGradient>
+    </defs>
+    <rect width="800" height="200" fill="url(#bg)"/>
+    <g transform="translate(62, 52)">
+        <rect x="0" y="0" width="88" height="88" rx="14" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="3"/>
+        <text x="44" y="38" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="#ffffff">B64</text>
+        <path d="M22 54 H66 M58 46 L66 54 L58 62 M22 70 H66 M22 70 L30 62 M22 70 L30 78" fill="none" stroke="#dbeafe" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="190" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" fill="#ffffff">Base64 Encoder &amp; Decoder</text>
+    <text x="190" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#dbeafe">Convert text and files between raw data and Base64</text>
+</svg>
