@@ -5,6 +5,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Scripting;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Scripting;
+using QRCoder;
 using ToolsHub.API;
 
 namespace ToolsHub.Services;
@@ -57,7 +58,8 @@ public class ToolSandboxService
                     typeof(object).Assembly,
                     typeof(Enumerable).Assembly,
                     typeof(JsonSerializer).Assembly,
-                    typeof(ToolResult).Assembly
+                    typeof(ToolResult).Assembly,
+                    typeof(QRCodeGenerator).Assembly
                 )
                 .WithImports(
                     "System",
@@ -65,8 +67,10 @@ public class ToolSandboxService
                     "System.Collections.Generic",
                     "System.Text",
                     "System.Text.Json",
-                    "ToolsHub.API"
+                    "ToolsHub.API",
+                    "QRCoder"
                 );
+
 
             string wrappedCode = code + "\nreturn new Processor().Execute(Context);";
             Script<ToolResult> script = CSharpScript.Create<ToolResult>(wrappedCode, options, typeof(ToolGlobals));
