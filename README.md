@@ -2,7 +2,23 @@
 
 A modular, plugin-driven web utility hub powered by an **ASP.NET Core (C#)** backend and a **Vanilla JS** dynamic frontend. Every tool lives in its own isolated folder and is automatically discovered, listed, and rendered from its `manifest.json`.
 
----
+_Currently ToolsHub is under development and so isn't hosted online anywhere._
+
+## Quick Start (Beta)
+
+If you want to use this in its beta stage, you can run it locally on your machine using the [.NET 8 SDK](https://microsoft.com "Download .NET SDK"):
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com<your-username>/ToolsHub.git
+   cd ToolsHub
+   ```
+2. **Run the application:**
+   ```bash
+   dotnet run
+   ```
+3. **Open in your browser:** Visit the local `http://localhost:<port>` URL printed in your terminal.
+
 
 ## Security & Sandboxing
 
