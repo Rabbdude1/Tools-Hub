@@ -1,0 +1,32 @@
+﻿{
+  "id": "morse-translator",
+  "name": "Morse Code Translator",
+  "author": "Rabbdude1",
+  "category": "Converters",
+  "description": "Translate plain text into Morse code with playable WAV audio, or decode Morse code back into text.",
+  "icon": "/tools-assets/morse-translator/icon.svg",
+  "banner": "/tools-assets/morse-translator/banner.svg",
+  "runtime": "csharp",
+  "entrypoint": "Processor.cs",
+  "inputs": [
+    {
+      "name": "mode",
+      "label": "Mode",
+      "type": "select",
+      "options": ["Text to Morse", "Morse to Text"],
+      "default": "Text to Morse"
+    },
+    {
+      "name": "input",
+      "label": "Text or Morse Code (use . and -, separate letters with spaces and words with /)",
+      "type": "textarea",
+      "placeholder": "SOS or ... --- ..."
+    },
+    {
+      "name": "generateAudio",
+      "label": "Generate Playable WAV Audio (Text to Morse only)",
+      "type": "checkbox",
+      "default": true
+    }
+  ]
+}
