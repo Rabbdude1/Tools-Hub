@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ToolsHub")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+33c682983961864b9a1702f326c5fbd939364758")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6db0ee7242fa0dddaaa04fcc6ba07fb9e310db11")]
 [assembly: System.Reflection.AssemblyProductAttribute("ToolsHub")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ToolsHub")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

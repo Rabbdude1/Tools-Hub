@@ -1,0 +1,30 @@
+﻿{
+  "id": "password-generator",
+  "name": "Password Generator",
+  "category": "Generators",
+  "description": "Generates a set of random passwords of varying length.",
+  "icon": "/tools-assets/password-generator/icon.svg",
+  "banner": "/tools-assets/password-generator/banner.svg",
+  "runtime": "csharp",
+  "entrypoint": "Processor.cs",
+  "inputs": [
+    {
+      "name": "lengthOfPassword",
+      "label": "Length",
+      "type": "slider",
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "name": "number",
+      "label": "Number Of Passwords",
+      "type": "int",
+      "min": 1,
+      "max": 100,
+      "placeholder": "5",
+      "default": 5
+    }
+  ]
+}
