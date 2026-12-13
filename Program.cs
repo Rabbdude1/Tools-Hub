@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.FileProviders;
 using ToolsHub.API;
@@ -18,6 +19,7 @@ public class Program
         string toolsRoot = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "Tools"));
         ToolDiscoveryService discovery = new ToolDiscoveryService(toolsRoot);
         ToolSandboxService sandbox = new ToolSandboxService();
+        PythonSandboxService pythonSandbox = new PythonSandboxService();
         ToolInputParser inputParser = new ToolInputParser();
 
         app.UseStaticFiles(new StaticFileOptions
@@ -26,7 +28,8 @@ public class Program
             RequestPath = "/tools-assets",
             OnPrepareResponse = (StaticFileResponseContext ctx) =>
             {
-                if (ctx.File.Name.EndsWith(".cs", StringComparison.OrdinalIgnoreCase))
+                if (ctx.File.Name.EndsWith(".cs", StringComparison.OrdinalIgnoreCase) ||
+                    ctx.File.Name.EndsWith(".py", StringComparison.OrdinalIgnoreCase))
                 {
                     ctx.Context.Response.StatusCode = 403;
                     ctx.Context.Response.ContentLength = 0;
@@ -47,7 +50,21 @@ public class Program
 
             try
             {
-                ToolResult result = await sandbox.ExecuteAsync(toolDir, request, inputParser);
+                string runtime = "csharp";
+                string manifestPath = Path.Combine(toolDir, "manifest.json");
+                if (File.Exists(manifestPath))
+                {
+                    using JsonDocument doc = JsonDocument.Parse(await File.ReadAllTextAsync(manifestPath));
+                    if (doc.RootElement.TryGetProperty("runtime", out JsonElement rtEl) && rtEl.ValueKind == JsonValueKind.String)
+                    {
+                        runtime = (rtEl.GetString() ?? "csharp").ToLowerInvariant();
+                    }
+                }
+
+                ToolResult result = runtime == "python"
+                    ? await pythonSandbox.ExecuteAsync(toolDir, request, inputParser)
+                    : await sandbox.ExecuteAsync(toolDir, request, inputParser);
+
                 return Results.Ok(result);
             }
             catch (Exception ex)
