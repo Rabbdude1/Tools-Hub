@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "oaxBdf5PuP4=",
+  "dgSpecHash": "NM8Xsaj6/Ss=",
   "success": true,
   "projectFilePath": "C:\\Users\\luke_\\OneDrive\\Documents\\Code\\Tools Hub\\ToolsHub.csproj",
   "expectedPackageFiles": [
@@ -8,7 +8,10 @@
     "C:\\Users\\luke_\\.nuget\\packages\\microsoft.codeanalysis.common\\5.12.0\\microsoft.codeanalysis.common.5.12.0.nupkg.sha512",
     "C:\\Users\\luke_\\.nuget\\packages\\microsoft.codeanalysis.csharp\\5.12.0\\microsoft.codeanalysis.csharp.5.12.0.nupkg.sha512",
     "C:\\Users\\luke_\\.nuget\\packages\\microsoft.codeanalysis.csharp.scripting\\5.12.0\\microsoft.codeanalysis.csharp.scripting.5.12.0.nupkg.sha512",
-    "C:\\Users\\luke_\\.nuget\\packages\\microsoft.codeanalysis.scripting.common\\5.12.0\\microsoft.codeanalysis.scripting.common.5.12.0.nupkg.sha512"
+    "C:\\Users\\luke_\\.nuget\\packages\\microsoft.codeanalysis.scripting.common\\5.12.0\\microsoft.codeanalysis.scripting.common.5.12.0.nupkg.sha512",
+    "C:\\Users\\luke_\\.nuget\\packages\\microsoft.win32.systemevents\\6.0.0\\microsoft.win32.systemevents.6.0.0.nupkg.sha512",
+    "C:\\Users\\luke_\\.nuget\\packages\\qrcoder\\1.9.0\\qrcoder.1.9.0.nupkg.sha512",
+    "C:\\Users\\luke_\\.nuget\\packages\\system.drawing.common\\6.0.0\\system.drawing.common.6.0.0.nupkg.sha512"
   ],
   "logs": []
 }
