@@ -15,6 +15,7 @@ import base64
 import json
 import os
 import sys
+import traceback
 
 BLOCKED_MODULES = {
     "os", "sys", "subprocess", "shutil", "socket", "http", "urllib",
@@ -96,48 +97,64 @@ class ToolResult:
         )
 
 def main():
-    envelope = json.loads(sys.stdin.read())
+    envelope_path = sys.argv[1]
+    with open(envelope_path, "r", encoding="utf-8-sig") as f:
+        raw_json = f.read()
+    
+    if not raw_json.strip():
+        raise RuntimeError(f"Exchange file was empty at: {envelope_path}")
+    
+    envelope = json.loads(raw_json)
     script_path = envelope["scriptPath"]
     tool_dir = envelope["toolDir"]
     payload = envelope["payload"]
-
-    with open(script_path, "r", encoding="utf-8") as f:
+    
+    with open(script_path, "r", encoding="utf-8-sig") as f:
         source_code = f.read()
-
+    
     validate_ast(source_code)
-
+    
+    real_import = __import__
+    def safe_import(name, globals=None, locals=None, fromlist=(), level=0):
+        if name.split(".")[0] in BLOCKED_MODULES:
+            raise PermissionError(f"Blocked module import: '{name}'")
+        return real_import(name, globals, locals, fromlist, level)
+    
     safe_builtins = dict(__builtins__.__dict__) if hasattr(__builtins__, "__dict__") else dict(__builtins__)
     for blocked in BLOCKED_CALLS:
         safe_builtins.pop(blocked, None)
-
+    safe_builtins["__import__"] = safe_import
+    
     namespace = {
         "__builtins__": safe_builtins,
         "ToolContext": ToolContext,
         "ToolResult": ToolResult,
         "UploadedToolFile": UploadedToolFile
     }
-
+    
     exec(compile(source_code, script_path, "exec"), namespace)
-
+    
     if "execute" not in namespace or not callable(namespace["execute"]):
         raise RuntimeError("Processor.py must define 'def execute(context):'")
-
+    
     res = namespace["execute"](ToolContext(tool_dir, payload))
-
+    
     if isinstance(res, ToolResult):
         out = {"output": res.output, "file": res.file}
     elif isinstance(res, dict):
         out = {"output": res.get("output", ""), "file": res.get("file")}
     else:
         out = {"output": str(res), "file": None}
+    
+    with open(envelope_path, "w", encoding="utf-8") as f:
+        json.dump(out, f)
 
-    sys.stdout.write(json.dumps(out))
 
 if __name__ == "__main__":
     try:
         main()
-    except Exception as ex:
-        sys.stderr.write(f"{type(ex).__name__}: {ex}")
+    except Exception:
+        sys.stderr.buffer.write(traceback.format_exc().encode("utf-8"))
         sys.exit(1)
 """;
 
@@ -158,94 +175,119 @@ if __name__ == "__main__":
             throw new FileNotFoundException($"Python script not found: {entrypoint}");
 
         string pythonExe = OperatingSystem.IsWindows() ? "python" : "python3";
-
-        string envelopeJson = JsonSerializer.Serialize(new
-        {
-            scriptPath,
-            toolDir = Path.GetFullPath(toolDir),
-            payload = request
-        }, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
-
-        ProcessStartInfo psi = new ProcessStartInfo
-        {
-            FileName = pythonExe,
-            RedirectStandardInput = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            StandardInputEncoding = Encoding.UTF8,
-            StandardOutputEncoding = Encoding.UTF8,
-            StandardErrorEncoding = Encoding.UTF8
-        };
-        psi.ArgumentList.Add("-I");
-        psi.ArgumentList.Add("-c");
-        psi.ArgumentList.Add(RunnerScript);
-
-        using Process process = new Process();
-        process.StartInfo = psi;
+        UTF8Encoding utf8NoBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+        string tempExchangeFile = Path.Combine(Path.GetTempPath(), $"toolshub_py_{Guid.NewGuid():N}.json");
 
         try
         {
-            process.Start();
-        }
-        catch (Exception ex)
-        {
-            throw new InvalidOperationException(
-                $"Could not start '{pythonExe}'. Ensure Python 3 is installed and added to PATH. ({ex.Message})");
-        }
+            string envelopeJson = JsonSerializer.Serialize(new
+            {
+                scriptPath,
+                toolDir = Path.GetFullPath(toolDir),
+                payload = new
+                {
+                    inputs = request.Inputs,
+                    files = request.Files
+                }
+            }, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
 
-        await process.StandardInput.WriteAsync(envelopeJson);
-        process.StandardInput.Close();
+            await File.WriteAllTextAsync(tempExchangeFile, envelopeJson, utf8NoBom);
 
-        Task<string> stdoutTask = process.StandardOutput.ReadToEndAsync();
-        Task<string> stderrTask = process.StandardError.ReadToEndAsync();
+            string normalizedScript = RunnerScript.Replace("\r\n", "\n");
+            string scriptBase64 = Convert.ToBase64String(utf8NoBom.GetBytes(normalizedScript));
+            string bootstrapCommand = $"import base64; exec(base64.b64decode('{scriptBase64}'))";
 
-        using CancellationTokenSource cts = new CancellationTokenSource(TimeoutMilliseconds);
-        try
-        {
-            await process.WaitForExitAsync(cts.Token);
-        }
-        catch (OperationCanceledException)
-        {
+            ProcessStartInfo psi = new ProcessStartInfo
+            {
+                FileName = pythonExe,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                StandardOutputEncoding = utf8NoBom,
+                StandardErrorEncoding = utf8NoBom
+            };
+            psi.ArgumentList.Add("-I");
+            psi.ArgumentList.Add("-c");
+            psi.ArgumentList.Add(bootstrapCommand);
+            psi.ArgumentList.Add(tempExchangeFile);
+
+            using Process process = new Process();
+            process.StartInfo = psi;
+
             try
             {
-                process.Kill(entireProcessTree: true);
+                process.Start();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // Process already exited
+                throw new InvalidOperationException(
+                    $"Could not start '{pythonExe}'. Ensure Python 3 is installed and added to PATH. ({ex.Message})");
             }
-            throw new TimeoutException($"Python tool timed out after {TimeoutMilliseconds / 1000}s.");
-        }
 
-        string stdout = await stdoutTask;
-        string stderr = await stderrTask;
+            Task<string> stdoutTask = process.StandardOutput.ReadToEndAsync();
+            Task<string> stderrTask = process.StandardError.ReadToEndAsync();
 
-        if (process.ExitCode != 0)
-            throw new InvalidOperationException(string.IsNullOrWhiteSpace(stderr) ? "Python execution failed." : stderr.Trim());
-
-        using JsonDocument doc = JsonDocument.Parse(stdout);
-        JsonElement root = doc.RootElement;
-
-        string outputText = root.TryGetProperty("output", out JsonElement outEl) ? outEl.GetString() ?? "" : "";
-        ToolFile? fileResult = null;
-
-        if (root.TryGetProperty("file", out JsonElement fileEl) && fileEl.ValueKind == JsonValueKind.Object)
-        {
-            fileResult = new ToolFile
+            using CancellationTokenSource cts = new CancellationTokenSource(TimeoutMilliseconds);
+            try
             {
-                FileName = fileEl.GetProperty("fileName").GetString() ?? "download.bin",
-                MimeType = fileEl.GetProperty("mimeType").GetString() ?? "application/octet-stream",
-                Base64Data = fileEl.GetProperty("base64Data").GetString() ?? "",
-                Preview = fileEl.TryGetProperty("preview", out JsonElement prevEl) && prevEl.GetBoolean()
+                await process.WaitForExitAsync(cts.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                try
+                {
+                    process.Kill(entireProcessTree: true);
+                }
+                catch (Exception)
+                {
+                    // Process already exited
+                }
+                throw new TimeoutException($"Python tool timed out after {TimeoutMilliseconds / 1000}s.");
+            }
+
+            string stderr = await stderrTask;
+            _ = await stdoutTask;
+
+            if (process.ExitCode != 0)
+                throw new InvalidOperationException(string.IsNullOrWhiteSpace(stderr) ? "Python execution failed." : stderr.Trim());
+
+            string resultJson = await File.ReadAllTextAsync(tempExchangeFile, utf8NoBom);
+            using JsonDocument doc = JsonDocument.Parse(resultJson);
+            JsonElement root = doc.RootElement;
+
+            string outputText = root.TryGetProperty("output", out JsonElement outEl) ? outEl.GetString() ?? "" : "";
+            ToolFile? fileResult = null;
+
+            if (root.TryGetProperty("file", out JsonElement fileEl) && fileEl.ValueKind == JsonValueKind.Object)
+            {
+                fileResult = new ToolFile
+                {
+                    FileName = fileEl.GetProperty("fileName").GetString() ?? "download.bin",
+                    MimeType = fileEl.GetProperty("mimeType").GetString() ?? "application/octet-stream",
+                    Base64Data = fileEl.GetProperty("base64Data").GetString() ?? "",
+                    Preview = fileEl.TryGetProperty("preview", out JsonElement prevEl) && prevEl.GetBoolean()
+                };
+            }
+            return new ToolResult
+            {
+                Output = outputText,
+                File = fileResult
             };
         }
-
-        return new ToolResult
+        finally
         {
-            Output = outputText,
-            File = fileResult
-        };
+            if (File.Exists(tempExchangeFile))
+            {
+                try
+                {
+                    File.Delete(tempExchangeFile);
+                }
+                catch (Exception)
+                {
+// Ignore cleanup lock
+                }
+            }
+        }
     }
 }

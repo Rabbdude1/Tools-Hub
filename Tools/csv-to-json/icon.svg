@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+    <rect width="64" height="64" rx="12" fill="#0066cc"/>
+    <!-- Left CSV Grid -->
+    <rect x="11" y="18" width="16" height="28" rx="3" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+    <line x1="11" y1="27" x2="27" y2="27" stroke="#ffffff" stroke-width="2"/>
+    <line x1="11" y1="36" x2="27" y2="36" stroke="#ffffff" stroke-width="2"/>
+    <line x1="19" y1="18" x2="19" y2="46" stroke="#ffffff" stroke-width="2"/>
+    <!-- Arrow -->
+    <path d="M30 32 H37 M34 28 L38 32 L34 36" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Right JSON Braces -->
+    <text x="46" y="39" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="#ffffff">{}</text>
+</svg>

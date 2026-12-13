@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+    <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0066cc"/>
+            <stop offset="100%" stop-color="#004080"/>
+        </linearGradient>
+    </defs>
+    <rect width="800" height="200" fill="url(#bg)"/>
+    <g transform="translate(60, 52)">
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="3"/>
+        <rect x="16" y="26" width="24" height="44" rx="4" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+        <line x1="16" y1="40" x2="40" y2="40" stroke="#ffffff" stroke-width="2.5"/>
+        <line x1="16" y1="54" x2="40" y2="54" stroke="#ffffff" stroke-width="2.5"/>
+        <line x1="28" y1="26" x2="28" y2="70" stroke="#ffffff" stroke-width="2.5"/>
+        <path d="M45 48 H56 M51 42 L57 48 L51 54" fill="none" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="72" y="58" text-anchor="middle" font-family="monospace" font-size="30" font-weight="700" fill="#ffffff">{}</text>
+    </g>
+    <text x="190" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" fill="#ffffff">CSV to JSON Converter</text>
+    <text x="190" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#dbeafe">Transform CSV files or pasted tables into clean JSON</text>
+</svg>

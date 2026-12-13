@@ -1,0 +1,32 @@
+﻿{
+  "id": "csv-to-json",
+  "name": "CSV to JSON Converter",
+  "author": "Rabbdude1",
+  "category": "Converters",
+  "description": "Convert uploaded CSV files or pasted CSV text into formatted JSON with live preview. - Written in python for testing reasons",
+  "icon": "/tools-assets/csv-to-json/icon.svg",
+  "banner": "/tools-assets/csv-to-json/banner.svg",
+  "runtime": "python",
+  "entrypoint": "Processor.py",
+  "inputs": [
+    {
+      "name": "file",
+      "label": "Upload CSV File (Optional)",
+      "type": "file",
+      "accept": ".csv,.txt"
+    },
+    {
+      "name": "csvText",
+      "label": "Or Paste CSV Text",
+      "type": "textarea",
+      "placeholder": "name,role,city\nAlice,Developer,Cardiff\nBob,Designer,London"
+    },
+    {
+      "name": "delimiter",
+      "label": "Delimiter",
+      "type": "select",
+      "options": ["Comma (,)", "Semicolon (;)", "Tab"],
+      "default": "Comma (,)"
+    }
+  ]
+}
