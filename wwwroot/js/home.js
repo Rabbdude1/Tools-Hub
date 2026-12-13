@@ -46,7 +46,16 @@ function renderFeaturedTools() {
         featured = allTools.slice(0, 3);
     }
 
-    featuredGrid.innerHTML = featured.map(createToolCardHtml).join('');
+    const cardsHtml = featured.map(createToolCardHtml).join('');
+    const seeMoreCardHtml = `
+        <a href="#tools" class="card see-more-card" data-nav="tools">
+            <div class="see-more-icon">→</div>
+            <h3>See More Tools</h3>
+            <p>Browse all available tools and utilities.</p>
+        </a>
+    `;
+
+    featuredGrid.innerHTML = cardsHtml + seeMoreCardHtml;
 }
 
 function renderGrid() {

@@ -3,6 +3,33 @@
 body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #222; }
 nav a { text-decoration: none; color: #0066cc; font-weight: 500; }
 
+/* Top Navigation Bar */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; margin-bottom: 2rem; border-bottom: 1px solid #e5e7eb; }
+.brand { font-size: 1.25rem; font-weight: 700; color: #111; text-decoration: none; }
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-link { text-decoration: none; color: #555; font-weight: 500; padding-bottom: 0.25rem; border-bottom: 2px solid transparent; transition: 0.15s; }
+.nav-link:hover { color: #0066cc; }
+.nav-link.active { color: #0066cc; border-bottom-color: #0066cc; }
+
+/* Home Hero Banner */
+.hero-banner { background: linear-gradient(135deg, #0066cc, #004999); color: white; padding: 3.5rem 2.5rem; border-radius: 12px; text-align: center; }
+.hero-banner h1 { margin: 0 0 0.75rem 0; font-size: 2.2rem; }
+.hero-banner p { margin: 0 auto 1.75rem auto; max-width: 560px; font-size: 1.1rem; opacity: 0.92; line-height: 1.5; }
+.hero-btn { background: white; color: #0066cc; border: none; padding: 0.85rem 1.75rem; font-size: 1.05rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+.hero-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
+
+/* Featured Tools Section on Home */
+.featured-section { margin-top: 2.5rem; }
+.featured-header { display: flex; justify-content: space-between; align-items: center; }
+.featured-header h2 { margin: 0; font-size: 1.35rem; }
+.view-all-link { text-decoration: none; color: #0066cc; font-weight: 500; font-size: 0.95rem; }
+.view-all-link:hover { text-decoration: underline; }
+.featured-section .grid { margin-top: 1rem; }
+
+/* About Section */
+.about-box { background: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 10px; padding: 2rem; line-height: 1.6; }
+.about-box h1 { margin-top: 0; }
+
 /* Homepage Controls & Grid */
 .controls { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
 #search-input { padding: 0.75rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; width: 100%; box-sizing: border-box; }
@@ -14,6 +41,13 @@ nav a { text-decoration: none; color: #0066cc; font-weight: 500; }
 .card:hover { border-color: #0066cc; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
 .card img { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
 .category { align-self: flex-start; font-size: 0.75rem; background: #eee; padding: 2px 8px; border-radius: 12px; margin-top: 0.75rem; }
+
+/* See More Tile in Featured Grid */
+.see-more-card { border: 2px dashed #cbd5e1; background: #f8fafc; justify-content: center; align-items: center; text-align: center; color: #0066cc; }
+.see-more-card:hover { background: #eff6ff; border-color: #0066cc; }
+.see-more-icon { width: 48px; height: 48px; border-radius: 50%; background: #dbeafe; color: #0066cc; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+.see-more-card h3 { margin: 0.5rem 0 0.25rem 0; }
+.see-more-card p { margin: 0; color: #555; font-size: 0.9rem; }
 
 /* Tool Page Header */
 .banner { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-top: 1rem; }
@@ -42,6 +76,7 @@ button[type="submit"]:hover { background: #0052a3; }
 /* Results & Live File Previews */
 .result-section { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
 .result-box { padding: 1rem; background: #f4f4f5; border-left: 4px solid #0066cc; font-family: monospace; white-space: pre-wrap; border-radius: 4px; }
+.result-box.error-box { background: #fef2f2; border-left-color: #dc2626; color: #991b1b; }
 .file-output { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; background: #fafafa; display: flex; flex-direction: column; gap: 1rem; }
 .download-btn { display: inline-block; padding: 0.6rem 1.2rem; background: #16a34a; color: white; text-decoration: none; border-radius: 6px; font-weight: 500; width: fit-content; }
 .download-btn:hover { background: #15803d; }
@@ -55,29 +90,3 @@ button[type="submit"]:hover { background: #0052a3; }
 .dev-console-header button { background: #3f3f46; color: #fff; border: none; padding: 0.25rem 0.6rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
 .dev-console-header button:hover { background: #52525b; }
 #dev-console-logs { padding: 1rem; margin: 0; font-family: monospace; font-size: 0.85rem; max-height: 250px; overflow-y: auto; white-space: pre-wrap; color: #a7f3d0; }
-.result-box.error-box { background: #fef2f2; border-left-color: #dc2626; color: #991b1b; }
-/* Top Navigation Bar */
-.navbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; margin-bottom: 2rem; border-bottom: 1px solid #e5e7eb; }
-.brand { font-size: 1.25rem; font-weight: 700; color: #111; text-decoration: none; }
-.nav-links { display: flex; gap: 1.5rem; }
-.nav-link { text-decoration: none; color: #555; font-weight: 500; padding-bottom: 0.25rem; border-bottom: 2px solid transparent; transition: 0.15s; }
-.nav-link:hover { color: #0066cc; }
-.nav-link.active { color: #0066cc; border-bottom-color: #0066cc; }
-
-/* Home Hero Banner */
-.hero-banner { background: linear-gradient(135deg, #0066cc, #004999); color: white; padding: 3.5rem 2.5rem; border-radius: 12px; text-align: center; }
-.hero-banner h1 { margin: 0 0 0.75rem 0; font-size: 2.2rem; }
-.hero-banner p { margin: 0 auto 1.75rem auto; max-width: 560px; font-size: 1.1rem; opacity: 0.92; line-height: 1.5; }
-.hero-btn { background: white; color: #0066cc; border: none; padding: 0.85rem 1.75rem; font-size: 1.05rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.2s; }
-.hero-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
-
-/* About Section */
-.about-box { background: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 10px; padding: 2rem; line-height: 1.6; }
-.about-box h1 { margin-top: 0; }
-/* Featured Tools Section on Home */
-.featured-section { margin-top: 2.5rem; }
-.featured-header { display: flex; justify-content: space-between; align-items: center; }
-.featured-header h2 { margin: 0; font-size: 1.35rem; }
-.view-all-link { text-decoration: none; color: #0066cc; font-weight: 500; font-size: 0.95rem; }
-.view-all-link:hover { text-decoration: underline; }
-.featured-section .grid { margin-top: 1rem; }

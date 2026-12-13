@@ -6,7 +6,6 @@ import { initDevMode, devLog } from './js/devmode.js';
 initDevMode();
 
 async function init() {
-    // 1. Wire up Home / Tools / About tabs immediately so they always work
     if (document.getElementById('view-home')) {
         setupNavigation();
     }
@@ -56,11 +55,11 @@ function setupNavigation() {
         history.replaceState(null, '', `#${target}`);
     }
 
-    document.querySelectorAll('[data-nav]').forEach(el => {
-        el.addEventListener('click', (e) => {
-            e.preventDefault();
-            switchTab(el.dataset.nav);
-        });
+    document.addEventListener('click', (e) => {
+        const navTarget = e.target.closest('[data-nav]');
+        if (!navTarget) return;
+        e.preventDefault();
+        switchTab(navTarget.dataset.nav);
     });
 
     const tryBtn = document.getElementById('try-tools-btn');
