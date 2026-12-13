@@ -215,6 +215,7 @@ Each entry in the `"inputs"` array creates one form control:
 * **`"int"`**: Whole-number box with up/down spinner arrows; blocks letters, symbols, and decimal points.
 * **`"float"`**: Decimal-number box with up/down spinner arrows; allows digits, a single decimal point `.`, and `-`.
 * **`"slider"`**: Interactive range slider with a live numeric value readout.
+* **`"color"`**: Interactive visual colour picker with a Saturation/Brightness box, vertical Hue slider, and editable `#HEX` input (passes the selected `#RRGGBB` hex string; accepts `"default": "#0066cc"`).
 * **`"select"`**: Dropdown menu populated from the `"options"` array.
 * **`"checkbox"`**: Boolean toggle switch (passes `"true"` or `"false"` in C#, or `true`/`false` in JS).
 * **`"file"`**: File upload picker (passes an `UploadedToolFile` into `context.Files["<name>"]` in C#, or a browser `File` object in JS).

@@ -1,0 +1,19 @@
+﻿{
+  "id": "colour-picker",
+  "name": "Colour Picker & Converter",
+  "author": "Rabbdude1",
+  "category": "Converters",
+  "description": "Pick a colour visually, convert between HEX, RGB, and HSL, and download an SVG colour swatch.",
+  "icon": "/tools-assets/colour-picker/icon.svg",
+  "banner": "/tools-assets/colour-picker/banner.svg",
+  "runtime": "csharp",
+  "entrypoint": "Processor.cs",
+  "inputs": [
+    {
+      "name": "pickedColor",
+      "label": "Select Colour",
+      "type": "color",
+      "default": "#0066cc"
+    }
+  ]
+}

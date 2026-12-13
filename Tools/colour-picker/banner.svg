@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+    <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0066cc"/>
+            <stop offset="100%" stop-color="#004080"/>
+        </linearGradient>
+    </defs>
+    <rect width="800" height="200" fill="url(#bg)"/>
+    <g transform="translate(60, 52)">
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="3"/>
+        <circle cx="48" cy="36" r="16" fill="#f87171"/>
+        <circle cx="35" cy="59" r="16" fill="#4ade80" fill-opacity="0.9"/>
+        <circle cx="61" cy="59" r="16" fill="#60a5fa" fill-opacity="0.9"/>
+    </g>
+    <text x="190" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" fill="#ffffff">Colour Picker &amp; Converter</text>
+    <text x="190" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#dbeafe">Convert HEX, RGB, HSL, and CMYK with live colour swatches</text>
+</svg>
