@@ -35,7 +35,7 @@ export async function executeTool(tool, runtime, form) {
 async function runJsTool(tool, form, resultBox, fileOutput) {
     const jsInputs = {};
     for (const inputDef of (tool.inputs || [])) {
-        const el = form.elements[inputDef.name];
+        const el = form.querySelector(`[name="${CSS.escape(inputDef.name)}"]`);
         if (!el) continue;
 
         if (inputDef.type === 'checkbox') {
@@ -72,7 +72,7 @@ async function runCSharpTool(tool, form, resultBox, fileOutput) {
     const files = {};
 
     for (const inputDef of (tool.inputs || [])) {
-        const el = form.elements[inputDef.name];
+        const el = form.querySelector(`[name="${CSS.escape(inputDef.name)}"]`);
         if (!el) continue;
 
         if (inputDef.type === 'checkbox') {
