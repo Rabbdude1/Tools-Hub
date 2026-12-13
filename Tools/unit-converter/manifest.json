@@ -1,0 +1,44 @@
+﻿{
+  "id": "unit-converter",
+  "name": "Unit & Measurement Converter",
+  "author": "Rabbdude1",
+  "category": "Converters",
+  "description": "Convert between metric and imperial units for length, weight, and temperature.",
+  "icon": "/tools-assets/unit-converter/icon.svg",
+  "banner": "/tools-assets/unit-converter/banner.svg",
+  "runtime": "csharp",
+  "entrypoint": "Processor.cs",
+  "inputs": [
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "float",
+      "placeholder": "10",
+      "default": 1
+    },
+    {
+      "name": "fromUnit",
+      "label": "From Unit",
+      "type": "select",
+      "options": [
+        "Millimetres (mm)", "Centimetres (cm)", "Metres (m)", "Kilometres (km)",
+        "Inches (in)", "Feet (ft)", "Yards (yd)", "Miles (mi)",
+        "Grams (g)", "Kilograms (kg)", "Ounces (oz)", "Pounds (lb)", "Stone (st)",
+        "Celsius (°C)", "Fahrenheit (°F)", "Kelvin (K)"
+      ],
+      "default": "Kilometres (km)"
+    },
+    {
+      "name": "toUnit",
+      "label": "To Unit",
+      "type": "select",
+      "options": [
+        "Millimetres (mm)", "Centimetres (cm)", "Metres (m)", "Kilometres (km)",
+        "Inches (in)", "Feet (ft)", "Yards (yd)", "Miles (mi)",
+        "Grams (g)", "Kilograms (kg)", "Ounces (oz)", "Pounds (lb)", "Stone (st)",
+        "Celsius (°C)", "Fahrenheit (°F)", "Kelvin (K)"
+      ],
+      "default": "Miles (mi)"
+    }
+  ]
+}
