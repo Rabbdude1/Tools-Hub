@@ -1,0 +1,54 @@
+﻿{
+  "id": "dice-roller",
+  "name": "Dice Roller",
+  "author": "Rabbdude1",
+  "category": "Generators",
+  "description": "Roll standard tabletop dice (d4–d100), custom-sided dice with modifiers, or flip coins with full roll breakdowns.",
+  "icon": "/tools-assets/dice-roller/icon.svg",
+  "banner": "/tools-assets/dice-roller/banner.svg",
+  "runtime": "csharp",
+  "entrypoint": "Processor.cs",
+  "inputs": [
+    {
+      "name": "dieType",
+      "label": "Die / Coin Type",
+      "type": "select",
+      "options": [
+        "Coin Flip (Heads / Tails)",
+        "d4 (4-sided)",
+        "d6 (6-sided)",
+        "d8 (8-sided)",
+        "d10 (10-sided)",
+        "d12 (12-sided)",
+        "d20 (20-sided)",
+        "d100 (Percentile)",
+        "Custom Sides"
+      ],
+      "default": "d6 (6-sided)"
+    },
+    {
+      "name": "count",
+      "label": "Number of Dice / Coins",
+      "type": "int",
+      "min": 1,
+      "max": 100,
+      "default": 2
+    },
+    {
+      "name": "customSides",
+      "label": "Custom Sides (only used when Custom Sides is selected)",
+      "type": "int",
+      "min": 2,
+      "max": 10000,
+      "default": 6
+    },
+    {
+      "name": "modifier",
+      "label": "Modifier (e.g. +2 or -1, ignored for coins)",
+      "type": "int",
+      "min": -1000,
+      "max": 1000,
+      "default": 0
+    }
+  ]
+}

@@ -217,6 +217,8 @@ If your tool needs a UI input or output preview type not listed in the Manifest 
 | `runtime`     | No       | `"csharp"` (default if omitted), `"python"`, or `"js"`.                                                                                                                         |
 | `entrypoint`  | No       | Starting file name inside your tool folder. Defaults to `"Processor.cs"` (`"Processor.py"` for Python, `"Processor.js"` for JS). May be renamed during PR merge if appropriate. |
 | `inputs`      | Yes      | Array of input objects that auto-generate the tool's UI form.                                                                                                                   |
+| `output`      | No       | `true` (default) or `false`. When set to `false`, hides the **Run Tool** button and output result section for self-contained interactive input tools.                           |
+
 
 ### Input Object Properties (`inputs[]`)
 

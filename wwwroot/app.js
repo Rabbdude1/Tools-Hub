@@ -73,6 +73,7 @@ function setupNavigation() {
 
 function renderToolPage(tool) {
     const runtime = (tool.runtime || 'csharp').toLowerCase();
+    const hasOutput = tool.output !== false;
 
     document.title = tool.name;
     document.getElementById('tool-name').textContent = tool.name;
@@ -100,7 +101,8 @@ function renderToolPage(tool) {
     document.getElementById('tool-badge').textContent = `Runtime: ${runtime.toUpperCase()}`;
     devLog(`Loaded tool "${tool.name}" (${tool.id})`, {
         runtime,
-        entrypoint: tool.entrypoint || (runtime === 'js' ? 'Processor.js' : 'Processor.cs')
+        hasOutput,
+        entrypoint: tool.entrypoint || (runtime === 'js' ? 'Processor.js' : runtime === 'python' ? 'Processor.py' : 'Processor.cs')
     });
 
     const form = document.getElementById('tool-form');
@@ -108,15 +110,24 @@ function renderToolPage(tool) {
         form.appendChild(createInputGroup(input));
     });
 
-    const btn = document.createElement('button');
-    btn.type = 'submit';
-    btn.textContent = 'Run Tool';
-    form.appendChild(btn);
+    const resultSection = document.getElementById('tool-result-section');
 
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        await executeTool(tool, runtime, form);
-    });
+    if (hasOutput) {
+        const btn = document.createElement('button');
+        btn.type = 'submit';
+        btn.textContent = 'Run Tool';
+        form.appendChild(btn);
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await executeTool(tool, runtime, form);
+        });
+    } else {
+        if (resultSection) resultSection.hidden = true;
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+        });
+    }
 }
 
 init();
