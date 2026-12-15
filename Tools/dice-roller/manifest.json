@@ -8,6 +8,7 @@
   "banner": "/tools-assets/dice-roller/banner.svg",
   "runtime": "csharp",
   "entrypoint": "Processor.cs",
+  "output": true,
   "inputs": [
     {
       "name": "dieType",
